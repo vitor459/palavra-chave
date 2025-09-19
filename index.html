@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extração de Palavras-chave</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f9;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        #container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #input-area, #output-area {
+            margin-bottom: 20px;
+        }
+
+        #output-area {
+            background-color: #e0e0e0;
+            padding: 10px;
+            min-height: 50px;
+            border-radius: 5px;
+        }
+
+        #input-area input, #input-area button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin: 5px 0;
+        }
+
+        .palavra-chave {
+            font-weight: bold;
+            color: #007BFF;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h2>Extração de Palavras-chave de uma Frase</h2>
+
+        <!-- Área para inserir a frase -->
+        <div id="input-area">
+            <input type="text" id="frase" placeholder="Digite uma frase..." />
+            <button onclick="extrairPalavrasChave()">Extrair Palavras-chave</button>
+        </div>
+
+        <!-- Área para mostrar as palavras-chave -->
+        <div id="output-area">
+            <strong>Palavras-chave extraídas:</strong>
+            <div id="palavras-chave"></div>
+        </div>
+    </div>
+
+    <script>
+        // Função para extrair palavras-chave
+        function extrairPalavrasChave() {
+            // Pega a frase inserida
+            let frase = document.getElementById("frase").value;
+            
+            // Quebra a frase em palavras, separando por espaços e removendo pontuação
+            let palavras = frase.split(/\s+/).map(p => p.replace(/[^\wáéíóúãõ]/gi, "").toLowerCase());
+
+            // Define palavras-chave - por exemplo, você pode usar uma lista de palavras relevantes ou filtrar com base em frequência
+            let palavras-chave = palavras.filter(palavra => palavra.length > 3); // Exemplo: filtra palavras com mais de 3 caracteres
+
+            // Exibe as palavras-chave no painel
+            let palavrasChaveDiv = document.getElementById("palavras-chave");
+            palavrasChaveDiv.innerHTML = ""; // Limpa a área antes de mostrar novas palavras-chave
+
+            // Exibe as palavras-chave de forma destacada
+            palavras-chave.forEach(p => {
+                let span = document.createElement("span");
+                span.className = "palavra-chave";
+                span.textContent = p;
+                palavrasChaveDiv.appendChild(span);
+            });
+        }
+    </script>
+</body>
+</html>
